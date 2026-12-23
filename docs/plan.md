@@ -4,14 +4,17 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
 
 ## Wave 0: foundations
 
-- [ ] **0.1 Record the home.** `ontology-catalog` is the catalog of record. `BFO-4-tier` stays the
+- [x] **0.1 Record the home.** Decided 23 December 2026: `ontology-catalog` is the catalog of record. `BFO-4-tier` stays the
   teaching model, and its Phase 4 domains become small lessons cut from catalog domains.
 - [ ] **0.2 Generalise the tooling.** `ocat check` validates every Tier 4 example against
   `shapes/game.shacl.ttl`. Let each domain name its own shapes, fixtures and queries.
-- [ ] **0.3 Tier 2 `assessment`.** Act of assessment, criterion, finding, evidence, verdict,
+- [ ] **0.3 Tier 2 `assessment`.** *In progress.* Act of assessment, criterion, finding, evidence, verdict,
   suppression. *Done when* a game build check and a scanner finding can both use it.
 - [ ] **0.4 Add the domain bar** below to `ocat check`, following `contract.py` in `BFO-4-tier`.
-- [ ] **0.5 Agree one set of modules** with `mydevcli` ADR 0007, which is still only proposed.
+- [ ] **0.5 One set of modules.** `mydevcli` ADR 0007 should use the catalog's modules rather than define
+  its own. The record needs changing in that repository.
+- [ ] **0.6 Survey in depth.** The first survey judged many repositories by their README and file list.
+  Read schemas, types, rules and data in priority order, and update the ranking after each phase.
 
 0.2 comes before any domain. 0.3 comes before every domain except 1 and 4.
 
@@ -36,7 +39,7 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
 
 - [ ] **3.1 `ai-trust-testing`**, after 1.3
 - [ ] **3.2 `authorship`**, after 1.4
-- [ ] **3.3 `condition-monitoring`**, after decisions B and C
+- [ ] **3.3 `condition-monitoring`**, after decision C
 
 ## The bar for a domain
 
@@ -55,22 +58,46 @@ With an OntoLogic companion, also:
 
 Start small: 10 to 20 classes, enough to answer the questions.
 
-## OntoLogic work
+## Improving OntoLogic
 
-Separate from the domains, and not blocking them. In order: real BFO and CCO IRIs in the library;
-BFO disjointness in the library; disjointness in the OWL export; labels and definitions. The first two
-matter most, since without them a domain can pass `--solve` and still be wrong in BFO.
+The [comparison](../experiments/ontologic-vs-owl/README.md) found these gaps in version 1.8.3. Each needs
+its own plan in the OntoLogic repository. They do not block the domains.
 
-A Turtle to `.logic` generator for class declarations is needed for 1.1.
+**First, because a domain can pass `--solve` and still be wrong in BFO**
 
-## Open decisions
+- [ ] **O1 Real BFO and CCO IRIs in the library.** `ontologic-lib/bfo_2020.logic` exports `BFO_Process`
+  where BFO has `BFO_0000015`. Add a way to give a readable name an IRI. *Done when* every BFO and CCO
+  IRI in the export exists in the vendored files.
+- [ ] **O2 BFO disjointness in the library.** *Done when* `bfo-category-error.logic` is rejected.
 
-| | Decision | Suggested answer | Needed by |
-|---|---|---|---|
-| A | Is `ontology-catalog` the single home? | Yes | 0.1 |
-| B | May models based on unpublished work be public? | Decide per domain | 2.2, 3.3 |
-| C | IOF Core or CCO beneath manufacturing domains? | Stay on CCO and bridge to IOF | 3.3 |
-| D | Licence file for `ontology-catalog` | Apache-2.0, as its README says | before wave 1 |
+**Next, so that exports keep the meaning**
+
+- [ ] **O3 Export the axioms OWL can hold.** Start with disjointness, then simple existentials.
+  *Done when* HermiT finds the same empty classes from the export as `--solve` does, for those axioms.
+- [ ] **O4 Labels, definitions and imports.** Add them to the language and the OWL export. *Done when*
+  an exported module passes `ocat check`.
+- [ ] **O5 Export relational rules to SHACL** as SPARQL constraints. *Done when* the exported SD1 finds
+  the self-approved release.
+
+**Then, new abilities**
+
+- [ ] **O6 Closed-world checks on data.** Let a file declare that a relation's facts are complete, so
+  nobody writes "there are no other reviews" by hand. *Done when* `facts-self-approved.logic` fails
+  with that one declaration.
+- [ ] **O7 Turtle to `.logic`.** Generate class declarations from an OWL module, with real IRIs.
+  Needed for 1.1; it can live in `ocat` if that is quicker.
+- [ ] **O8 Rebase the 19 domain examples** on the shared BFO file, after O1 and O2. Expect some to fail.
+
+After O1 to O4, rerun the comparison and revisit the choice of language.
+
+## Decisions
+
+| | Decision | Answer |
+|---|---|---|
+| A | Is `ontology-catalog` the single home? | Yes, 23 December 2026 |
+| B | May domains based on unpublished work be public? | Yes, 23 December 2026. Source repositories stay unnamed, and examples are invented |
+| C | IOF Core or CCO beneath manufacturing domains? | **Open.** Suggested: stay on CCO and bridge to IOF. Needed by 3.3 |
+| D | Licence file for `ontology-catalog` | Apache-2.0, added 23 December 2026 |
 
 ## What the findings changed
 
@@ -82,4 +109,4 @@ things:
   produced no real BFO IRIs.
 - **The OntoLogic examples became source material**, not modules to import, because none shares a BFO file.
 - **Condition monitoring dropped to wave 3**, despite good data, because most of its evidence is
-  unpublished.
+  unpublished. That is now allowed, so it can move up once decision C is made.

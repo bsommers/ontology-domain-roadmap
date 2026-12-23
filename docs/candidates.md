@@ -143,8 +143,7 @@ Papers, passages, concepts, citations and reading state.
 - **Questions:** Which alarms came before a failure, and which were false?
 - **First rule:** effectiveness is availability times performance times quality
 - **Reuse:** IOF Core and Maintenance (MIT licence), SOSA/SSN, QUDT
-- **Waits for:** the owner's approval to publish, and a decision on how IOF Core fits beside CCO. Both
-  are middle tiers on BFO
+- **Waits for:** a decision on how IOF Core fits beside CCO. Both are middle tiers on BFO
 
 ## Later, or folded in
 
