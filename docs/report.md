@@ -2,10 +2,28 @@
 
 22 December 2026
 
+## Update, 23 December 2026
+
+The first phase of a deeper survey read the schemas, types, rules and data in the 25 repositories behind
+wave 1. A second reader checked a sample of citations in each part against the files. No repository code
+was run. It changed these judgements:
+
+- **Code weakness is now first.** It has 1,407 labelled results, 24 real CVE records and a standard
+  import format.
+- **Agent work is no longer the pilot.** Its lease rules are sound, but no real claim, lease or handoff
+  has been recorded, and public sources do not cover handoff or blocking.
+- **Scholarly knowledge is last in wave 1.** Its graphs are large but have weak links and few identifiers.
+- **`assessment` needs three additions:** time, partial and not-applicable results, and severity with
+  confidence.
+- **The control count is 1,007 active** controls and enhancements. The earlier 1,189 included 182 that
+  were withdrawn.
+
+The text below is the first report, with the table corrected.
+
 ## Recommendation
 
-1. Add ten domains to `ontology-catalog` in three waves. The first wave is agent work orchestration,
-   code weakness findings, control assurance and scholarly knowledge.
+1. Add ten domains to `ontology-catalog` in three waves. The first wave is code weakness findings,
+   control assurance, agent work orchestration and scholarly knowledge.
 2. Build a small Tier 2 `assessment` module first, because most candidates need the same terms.
 3. Keep OWL, SHACL and SPARQL as the source of truth. Use OntoLogic as a companion for policy
    conflicts, in the domains that have them.
@@ -30,7 +48,7 @@ modelled.
 | `ontology-catalog` | Games: action, core, asset, production, factory lines | Real BFO and CCO imports, HermiT, SHACL, published IRIs. This is the catalog to extend. |
 | `BFO-4-tier` | Hotel and software development | A teaching model with its own small middle tier and example IRIs. |
 | `OntoLogic` examples | 19 `domain_*.logic` files, from aerospace to semiconductor fabs | None imports the shared BFO file; each declares its own short version. |
-| `OntoLogic` library | ATT&CK, D3FEND, ATLAS, NIST CSF and 800-53, OCSF, STIX and others | Thin outlines. The 800-53 file has 8 controls; the catalog has 1,189 controls and enhancements. |
+| `OntoLogic` library | ATT&CK, D3FEND, ATLAS, NIST CSF and 800-53, OCSF, STIX and others | Thin outlines. The 800-53 file has 8 controls; the catalog has 1,007 active controls and enhancements. |
 
 So the subject list is less empty than the catalog suggests, but little of it can be moved in as it
 stands. The OntoLogic examples are useful for their vocabulary and rule ideas.
@@ -51,10 +69,10 @@ A domain is worth adding when the answer to most of these is yes:
 
 | # | Domain | Terms | Data | Rule | Public | Distinct | Verdict |
 |---|---|---|---|---|---|---|---|
-| 1 | Agent work orchestration | yes | yes | yes | yes | yes | Wave 1 |
-| 2 | Code weakness findings | yes | yes | yes | yes | yes | Wave 1 |
-| 3 | Control assurance | yes | yes | yes | yes | yes | Wave 1 |
-| 4 | Scholarly knowledge | yes | yes | partly | yes | yes | Wave 1 |
+| 1 | Agent work orchestration | yes | events only | yes | partly | yes | Wave 1, third |
+| 2 | Code weakness findings | yes | yes | yes | yes | yes | Wave 1, first |
+| 3 | Control assurance | yes | controls yes, assessments little | yes | yes | yes | Wave 1, second |
+| 4 | Scholarly knowledge | yes | large but weak | partly | yes | yes | Wave 1, fourth |
 | 5 | Industrial messaging | yes | test vectors | yes | yes | yes | Wave 2 |
 | 6 | Agent tools and capabilities | yes | partly | yes | partly | yes | Wave 2 |
 | 7 | Compute and build infrastructure | yes | small | yes | yes | partly | Wave 2 |

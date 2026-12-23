@@ -16,19 +16,30 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
   its own. The record needs changing in that repository.
 - [ ] **0.6 Survey in depth.** *In progress.* The first survey judged many repositories by their README and file list.
   Read schemas, types, rules and data in priority order, and update the ranking after each phase.
+  Phase 1, the 25 source repositories for wave 1, is done.
 
 0.2 comes before any domain. 0.3 comes before every domain except 1 and 4.
 
+- [ ] **0.7 Extend `assessment`.** The sources need three things it lacks: when an assessment was made, a
+  way to say "partially satisfied" and "not applicable", and severity and confidence on findings. Add the
+  first two before 1.3 and the last with 1.2.
+
 ## Wave 1
 
-- [ ] **1.1 `agent-work`**: the pilot. It is fully public, has event data and a sharp rule, and tests the
-  OntoLogic companion. Pick one status vocabulary and map the rest.
-- [ ] **1.2 `code-weakness`**: import from SARIF rather than from each scanner's own format.
-- [ ] **1.3 `control-assurance`**: generate Tier 4 controls from the OSCAL-derived index.
-- [ ] **1.4 `scholarly`**: write a converter for the existing JSON graphs. Independent of 1.2 and 1.3.
+**Build order: 1.2, 1.3, 1.1, 1.4.** Changed 23 December 2026 after the first phase of the deep survey.
+The numbers stay the same so that references still work.
+
+- [ ] **1.1 `agent-work`**. No longer the pilot. The lease rules are good, but no real claim or lease has
+  been recorded, and handoff has no public source. Record traces from a few runs first.
+- [ ] **1.2 `code-weakness`**: now first. It has the most labelled data and a standard import format.
+  Import from SARIF rather than from each scanner's own format.
+- [ ] **1.3 `control-assurance`**: generate Tier 4 controls from the OSCAL-derived index. It now carries the
+  first OntoLogic companion, for overlays and the second-reviewer rule.
+- [ ] **1.4 `scholarly`**: write a converter for the existing JSON graphs, which need cleaning first.
+  Independent of 1.2 and 1.3.
 
 **Checkpoint.** Before wave 2, answer: did `assessment` serve both 1.2 and 1.3 unchanged? Did
-`policy.logic` in 1.1 find anything SHACL did not? If not, drop OntoLogic from the later domains.
+`policy.logic` in 1.3 find anything SHACL did not? If not, drop OntoLogic from the later domains.
 
 ## Wave 2
 
@@ -86,7 +97,7 @@ its own plan in the OntoLogic repository. They do not block the domains.
   nobody writes "there are no other reviews" by hand. *Done when* `facts-self-approved.logic` fails
   with that one declaration.
 - [ ] **O7 Turtle to `.logic`.** Generate class declarations from an OWL module, with real IRIs.
-  Needed for 1.1; it can live in `ocat` if that is quicker.
+  Needed for 1.3; it can live in `ocat` if that is quicker.
 - [ ] **O8 Rebase the 19 domain examples** on the shared BFO file, after O1 and O2. Expect some to fail.
 
 After O1 to O4, rerun the comparison and revisit the choice of language.

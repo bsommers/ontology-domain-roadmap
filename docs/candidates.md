@@ -14,37 +14,48 @@ Work items, leases, attempts, handoffs and progress events when several agents s
 - **Terms:** idea item, lease claim, lease owner, lease epoch, heartbeat, reaped, requeued, dead
   letter, dispatch plan, execution result
 - **Questions:** Who holds this item, under which epoch? Which items were reaped or dead-lettered, after
-  how many attempts? What blocks this item?
+  how many attempts? Which leases expired, and what happened to the item?
 - **First rule:** a change to a leased item must come from its current owner with the current epoch
   (`iwq`, `src/iwq/store.py`, `_assert_lease`)
 - **Placement:** work item is a plan; attempt is a process; lease is prescriptive information that
   permits, not a quality of the worker
 - **Reuse:** PROV-O. Extends `sd:WorkItem` and `sd:AgentSoftware`
 - **OntoLogic:** yes. Lease, retry and handoff policies can conflict
-- **Risk:** the source tools use different status names. Mapping them is the real work
+- **Data:** progress events only. No recorded claim, lease, expiry or handoff was found, so lease examples
+  must be invented or recorded from new runs
+- **Public sources cover** work items, leases, attempts and events. Handoff, rollback and blocking rest on
+  unpublished work, so their terms have to be restated here
+- **Risk:** the source tools use different status names. Keep item, attempt, claim, run and event states
+  apart. A failed attempt is not a voluntary release, and an expired lease can requeue or dead-letter
 
 ### 2. Code weakness findings (`code-weakness`)
 
 Scanner findings, taint paths, suppressions, and how well detectors do on labelled samples.
 
 - **Sources:** `flowscope`, `kaleidoscan`, `synth`, `security-skills`
-- **Terms:** finding, scan run, code flow step, source, sink, sanitizer, fingerprint, suppression,
-  gate result, declared capability, positive and negative sample
+- **Terms:** finding, detection rule, scan run, code flow step, source, sink, sanitizer, required guard,
+  fingerprint, suppression, gate result, declared capability, positive and negative sample
 - **Questions:** Which findings from different scanners are the same defect? Which CWEs does a scanner
   claim but miss? Which suppressions have expired?
 - **First rule:** findings from different scanners merge only if their CWE sets are equal and not
   empty, the path matches and the lines are at most 3 apart (`kaleidoscan`, `kaleidoscan/types.py`)
 - **Placement:** a weakness is a feature of source code, which is information, so it cannot be a BFO
   disposition of a material thing. Settle this first
+- **Data:** 1,407 labelled results in `synth`, all synthetic, and 24 real CVE records in `flowscope`
 - **Reuse:** SARIF 2.1.0, CWE, CAPEC
 - **OntoLogic:** no. These are data checks
-- **Risk:** the corpus is synthetic. Keep code review itself in software delivery
+- **Settle first:** "confidence" means three different things in the sources, so it needs three
+  properties. Keep each tool's own severity value and scale beside any normalised one
+- **Risk:** `synth` and `flowscope` map 18 of their 26 shared CWEs to different ATT&CK techniques. Load
+  those mappings with their source, never as facts. The tools read so far write no scan times, and
+  `flowscope` leaves suppressed findings out of its SARIF, so an importer must not invent either.
+  Keep code review itself in software delivery
 
 ### 3. Control assurance (`control-assurance`)
 
 Security controls, baselines, overlays, implementation claims, assessments and evidence.
 
-- **Sources:** `security-controls`, `security-assurance`, `secure-design-patterns`
+- **Sources:** `security-controls`, `security-assurance`; `secure-design-patterns` adds only a little
 - **Terms:** control, control family, parameter, baseline, overlay, tailored rule, effective control,
   implementation narrative, assessment result, POA&M item
 - **Questions:** Which controls apply for this baseline and overlay? Which have neither an
@@ -52,10 +63,17 @@ Security controls, baselines, overlays, implementation claims, assessments and e
 - **First rule:** controls AT-3, PE-3, PM-9 and PS-6 may be marked satisfied only by a human assessor
   (`security-assurance`, `policies/oscal/ssp_gate.rego`)
 - **Placement:** a control is prescriptive information; its implementation is a process or disposition
+- **Data:** `security-controls` indexes 1,007 active SP 800-53 controls and enhancements, with short
+  summaries, plus 182 withdrawn ids. Implementation and assessment data covers one invented system
 - **Reuse:** OSCAL, NIST OLIR relations, SKOS, SSSOM
+- **Settle first:** whether a control is a CCO Process Regulation. An existing unpublished mapping model
+  says it is, and reusing its relations would bring that in. Keep an implementation claim apart from a
+  verdict, and an enforcement decision apart from both
+- **Second rule:** when dual review is required, the second reviewer is neither the first reviewer nor the
+  author. It is enforced in code in an unpublished source
 - **OntoLogic:** yes. Overlays can contradict each other
 - **Risk:** the NIST catalog is a document, not an ontology. Load controls as Tier 4 individuals, not
-  as 1,189 classes. Align with any earlier unpublished model before starting
+  as classes. Check hand-picked baselines against the NIST-derived index when importing
 
 ### 4. Scholarly knowledge (`scholarly`)
 
@@ -64,17 +82,21 @@ Papers, passages, concepts, citations and reading state.
 - **Sources:** `reading-list`, `reading-db`, `ai-curriculum-db`
 - **Terms:** document, semantic chunk, concept definition, taxonomy node, author, institution, cites,
   reports on, reading status, priority
-- **Questions:** Which unread papers are cited by something already read? Which articles report on a
-  paper that is missing from the corpus?
-- **First rule:** proposed, not found in code: a "reports on" link points to a paper, and that paper
-  has an identifier
-- **Data:** the largest set found. `ai-curriculum-db` has 1,659 nodes and 9,173 edges
+- **Questions:** Which works cover this topic? Which articles report on this paper? Which works have no
+  identifier?
+- **First rule:** proposed, not found in code: every relation points to a work that exists. A missing
+  identifier is a warning, because many works have none
+- **Data:** large but weak. `ai-curriculum-db` has 1,659 nodes and 9,173 edges, but no citations between
+  papers, and its "institutions" are curriculum areas. `reading-db` has 508 nodes and 3,051 edges; 66
+  edges point to nothing, and "cites" often means "related"
 - **Placement:** documents and concepts are information; reading status is a record about a reader and
   a document
 - **Reuse:** SKOS, Dublin Core, FaBiO and CiTO
 - **OntoLogic:** no
 - **Risk:** authors are plain name strings, so two people can share a node. Concept links were assigned
-  automatically: load them as annotations with a source, not as facts
+  automatically: load them as annotations with a source, not as facts. The files are labelled JSON-LD
+  but yield no triples, so read them as plain JSON. Publish no abstracts or excerpts
+- **To design, not extract:** linking a claim to the passage that supports it, and curriculum order
 
 ## Wave 2
 
