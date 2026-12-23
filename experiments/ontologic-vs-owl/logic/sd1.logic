@@ -1,0 +1,28 @@
+; Rule SD1 of the BFO-4-tier software-dev domain, written in OntoLogic.
+; A release needs, for every change it includes, an approved review by someone
+; other than the change's author.
+(namespace sd "https://example.org/o4t/sd#")
+(import "bfo_2020.logic")
+
+; A proposed change to the software, with one author.
+(def-concept sd:ChangeRequest bfo:InformationContentEntity)
+(def-concept sd:Release bfo:InformationContentEntity)
+(def-concept sd:CodeReview bfo:Process)
+(def-concept sd:ApprovedReview sd:CodeReview)
+(def-concept sd:Person bfo:MaterialEntity)
+
+(def-property sd:version sd:Release String :cardinality 1..1)
+(def-relation sd:authoredBy sd:ChangeRequest sd:Person :cardinality 1..1)
+(def-relation sd:includes sd:Release sd:ChangeRequest :cardinality 1..*)
+(def-relation sd:reviews sd:CodeReview sd:ChangeRequest :cardinality 1..1)
+(def-relation sd:reviewedBy sd:CodeReview sd:Person :cardinality 1..1)
+
+(def-axiom "disjoint-change-review"
+  (forall (x) (implies (sd:ChangeRequest x) (not (sd:CodeReview x)))))
+
+(def-axiom "SD1"
+  (forall (r c)
+    (implies (sd:includes r c)
+      (exists (v w)
+        (and (sd:ApprovedReview v) (sd:reviews v c) (sd:reviewedBy v w)
+             (not (sd:authoredBy c w)))))))

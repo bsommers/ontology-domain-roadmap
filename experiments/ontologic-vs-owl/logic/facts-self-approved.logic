@@ -1,0 +1,10 @@
+; Data: the only recorded review of the change is by its author.
+(import "sd1.logic")
+(def-individual rel1 sd:Release)
+(def-individual chg1 sd:ChangeRequest)
+(def-individual rev1 sd:ApprovedReview)
+(def-individual ana sd:Person)
+(def-axiom (sd:includes rel1 chg1))
+(def-axiom (sd:authoredBy chg1 ana))
+(def-axiom (sd:reviews rev1 chg1))
+(def-axiom (sd:reviewedBy rev1 ana))

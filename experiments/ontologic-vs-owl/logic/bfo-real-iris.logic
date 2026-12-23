@@ -1,0 +1,11 @@
+; Workaround: name BFO classes by their real IRIs and state one disjointness by hand.
+; BFO_0000002 continuant, 0000003 occurrent, 0000015 process, 0000040 material entity.
+(namespace ex "https://example.org/x#")
+(namespace obo "http://purl.obolibrary.org/obo/")
+(def-concept obo:BFO_0000002)
+(def-concept obo:BFO_0000003)
+(def-concept obo:BFO_0000040 obo:BFO_0000002)
+(def-concept obo:BFO_0000015 obo:BFO_0000003)
+(def-axiom (forall (x) (implies (obo:BFO_0000002 x) (not (obo:BFO_0000003 x)))))
+(def-concept ex:Pipeline obo:BFO_0000015)
+(def-axiom (forall (x) (implies (ex:Pipeline x) (obo:BFO_0000040 x))))

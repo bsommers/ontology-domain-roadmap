@@ -1,0 +1,5 @@
+; A classic BFO mistake: one class that is both a process and a material entity.
+(import "bfo_2020.logic")
+(namespace ex "https://example.org/x#")
+(def-concept ex:Pipeline bfo:Process)
+(def-axiom (forall (x) (implies (ex:Pipeline x) (bfo:MaterialEntity x))))

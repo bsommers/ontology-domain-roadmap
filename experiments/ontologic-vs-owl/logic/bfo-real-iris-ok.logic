@@ -1,0 +1,6 @@
+; The same file without the mistake, used to check the exported IRIs.
+(namespace ex "https://example.org/x#")
+(namespace obo "http://purl.obolibrary.org/obo/")
+(def-concept obo:BFO_0000003)
+(def-concept obo:BFO_0000015 obo:BFO_0000003)
+(def-concept ex:Pipeline obo:BFO_0000015)

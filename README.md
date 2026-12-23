@@ -1,0 +1,35 @@
+# ontology-domain-roadmap
+
+Which Tier 3 domain ontologies to add next to
+[ontology-catalog](https://github.com/bsommers/ontology-catalog), in what order, and in which
+language. The candidates come from a survey of existing repositories, so each one is backed by
+schemas, rules or data that already exist.
+
+This repository holds decisions and evidence. The ontologies themselves go in `ontology-catalog`.
+
+| Read | For |
+|---|---|
+| [docs/report.md](docs/report.md) | What was found and recommended |
+| [docs/candidates.md](docs/candidates.md) | One card per domain: scope, sources, terms, questions, first rule |
+| [docs/plan.md](docs/plan.md) | The build order, the bar for each domain, and open decisions |
+| [experiments/ontologic-vs-owl](experiments/ontologic-vs-owl/README.md) | The OntoLogic and OWL/SHACL comparison, with a script to repeat it |
+
+## In short
+
+- **Build first:** agent work orchestration, code weakness findings, control assurance, scholarly
+  knowledge.
+- **Before those:** a small Tier 2 `assessment` module. Finding, evidence and verdict turn up in most
+  of the candidates and would otherwise be modelled again in each.
+- **Language:** OWL, SHACL and SPARQL stay the source of truth. Add an OntoLogic file only to domains
+  whose policies can contradict each other.
+
+## The tiers
+
+| Tier | Holds | Example |
+|---|---|---|
+| 1 | Basic Formal Ontology (BFO 2020) | process |
+| 2 | Common Core Ontologies (CCO) and shared extensions | software execution |
+| 3 | One field of work | lease of a work item |
+| 4 | Real things and records | worker 7 held item 42 |
+
+Licence: Apache-2.0.

@@ -1,0 +1,25 @@
+sd1 [z3] exit 0: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ✅ All concepts are satisfiable (0 empty concepts). 
+sd1 [cvc5] exit 0: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ✅ All concepts are satisfiable (0 empty concepts). 
+sd1 [vampire] exit 0: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ✅ All concepts are satisfiable (0 empty concepts). 
+facts-self-approved [z3] exit 0: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ✅ All concepts are satisfiable (0 empty concepts). 
+facts-self-approved [cvc5] exit 0: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ✅ All concepts are satisfiable (0 empty concepts). 
+facts-self-approved [vampire] exit 0: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ✅ All concepts are satisfiable (0 empty concepts). 
+facts-self-approved-closed [z3] exit 1: ❌ SMT Unsatisfiable (UNSAT) — Logical contradiction detected! ❌ Unsatisfiable / empty concept(s): bfo:Entity bfo:Continuant bfo:SpecificallyDependentContinuant bfo:Realizab 
+facts-self-approved-closed [cvc5] exit 1: ❌ SMT Unsatisfiable (UNSAT) — Logical contradiction detected! ❌ Unsatisfiable / empty concept(s): bfo:Entity bfo:Continuant bfo:SpecificallyDependentContinuant bfo:Realizab 
+facts-self-approved-closed [vampire] exit 1: ❌ SMT Unsatisfiable (UNSAT) — Logical contradiction detected! ❌ Unsatisfiable / empty concept(s): bfo:Entity bfo:Continuant bfo:SpecificallyDependentContinuant bfo:Realizab 
+policy-conflict [z3] exit 1: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ❌ Unsatisfiable / empty concept(s): sd:HotfixRelease 
+policy-conflict [cvc5] exit 1: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ❌ Unsatisfiable / empty concept(s): sd:HotfixRelease 
+policy-conflict [vampire] exit 1: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ❌ Unsatisfiable / empty concept(s): sd:HotfixRelease 
+bfo-category-error [z3] exit 0: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ✅ All concepts are satisfiable (0 empty concepts). 
+bfo-category-error [cvc5] exit 0: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ✅ All concepts are satisfiable (0 empty concepts). 
+bfo-category-error [vampire] exit 0: ✅ SMT Satisfiable (SAT) — Ontology is logically consistent. ✅ All concepts are satisfiable (0 empty concepts). 
+bfo-real-iris [z3] exit 1: bfo-real-iris.logic:10:14: error: Semantic contradiction: Concept ex:Pipeline implies both obo:BFO_0000002 and 
+bfo-real-iris [cvc5] exit 1: bfo-real-iris.logic:10:14: error: Semantic contradiction: Concept ex:Pipeline implies both obo:BFO_0000002 and 
+bfo-real-iris [vampire] exit 1: bfo-real-iris.logic:10:14: error: Semantic contradiction: Concept ex:Pipeline implies both obo:BFO_0000002 and 
+obo/BFO_0000003 obo/BFO_0000015 
+labels or definitions in OWL export: 0
+HermiT, BFO alone:             coherent
+HermiT, BFO + category error:  ['https://example.org/x#Pipeline']
+SHACL SD1, clean data:         no findings
+SHACL SD1, self-approved:      ['includes https://example.org/o4t/data#Change_104, which has no approved review by someone other than its author']
+OntoLogic OWL export: 0 of 34 BFO IRIs exist in BFO 2020; 0 disjointness axioms

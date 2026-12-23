@@ -1,0 +1,13 @@
+; Two policies, no data. SD1 says someone else approves; the hotfix policy says
+; hotfix changes are reviewed only by their author. Can a hotfix ever be released?
+(import "sd1.logic")
+(def-concept sd:HotfixChange sd:ChangeRequest)
+(def-concept sd:HotfixRelease sd:Release)
+(def-axiom "hotfix-reviewed-by-author-only"
+  (forall (c v w)
+    (implies (and (sd:HotfixChange c) (sd:reviews v c) (sd:reviewedBy v w))
+             (sd:authoredBy c w))))
+(def-axiom "hotfix-release-has-hotfix"
+  (forall (r)
+    (implies (sd:HotfixRelease r)
+      (exists (c) (and (sd:HotfixChange c) (sd:includes r c))))))

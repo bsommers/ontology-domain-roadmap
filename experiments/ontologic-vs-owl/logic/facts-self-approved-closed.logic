@@ -1,0 +1,5 @@
+; The same data, with the closed-world assumption written out by hand:
+; rev1 is the only review of chg1, and ana its only reviewer.
+(import "facts-self-approved.logic")
+(def-axiom (forall (v) (implies (sd:reviews v chg1) (= v rev1))))
+(def-axiom (forall (w) (implies (sd:reviewedBy rev1 w) (= w ana))))
