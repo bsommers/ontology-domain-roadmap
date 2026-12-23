@@ -6,14 +6,15 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
 
 - [x] **0.1 Record the home.** Decided 23 December 2026: `ontology-catalog` is the catalog of record. `BFO-4-tier` stays the
   teaching model, and its Phase 4 domains become small lessons cut from catalog domains.
-- [ ] **0.2 Generalise the tooling.** `ocat check` validates every Tier 4 example against
-  `shapes/game.shacl.ttl`. Let each domain name its own shapes, fixtures and queries.
-- [ ] **0.3 Tier 2 `assessment`.** *In progress.* Act of assessment, criterion, finding, evidence, verdict,
-  suppression. *Done when* a game build check and a scanner finding can both use it.
+- [x] **0.2 Generalise the tooling.** Done 23 December 2026. Each module names its own shapes in
+  `catalog.json`, and `ocat check` validates every example against all of them.
+- [x] **0.3 Tier 2 `assessment`.** Done 23 December 2026 and published at
+  <https://bsommers.github.io/ontology-catalog/tier2/assessment>. A game build check and a scanner
+  finding both use it. Findings have no severity, confidence or time yet; add them with 1.2.
 - [ ] **0.4 Add the domain bar** below to `ocat check`, following `contract.py` in `BFO-4-tier`.
 - [ ] **0.5 One set of modules.** `mydevcli` ADR 0007 should use the catalog's modules rather than define
   its own. The record needs changing in that repository.
-- [ ] **0.6 Survey in depth.** The first survey judged many repositories by their README and file list.
+- [ ] **0.6 Survey in depth.** *In progress.* The first survey judged many repositories by their README and file list.
   Read schemas, types, rules and data in priority order, and update the ranking after each phase.
 
 0.2 comes before any domain. 0.3 comes before every domain except 1 and 4.
