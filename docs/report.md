@@ -63,6 +63,34 @@ the repository's own notes contradict. No conclusion rested on either. It change
   infrastructure. The first has real declarations and a policy engine. The second has strong rules and
   generated vectors. The third has declarations and no job history.
 
+The fourth and last phase ran a script over the 164 repositories not yet read. It pulled 5,931 type,
+table and enum names, and marked 6 repositories to read, 12 as maybe and 150 as holding nothing new.
+Nine were then read in depth, and a second reader checked 159 citations: 150 right, 8 partly right and
+1 wrong, which was a module's name. It changed these judgements:
+
+- **Agent work still has no recorded trace.** The second reader was asked to prove this wrong and could
+  not. No repository holds a recorded claim, lease, gate decision or run log. The tools do not log
+  claims or acknowledgements, so recording a trace means adding a recorder, not only running them.
+- **Agent work gains a public lease design.** `aibterm` leases a message, not a work item. Expiry puts
+  the message back in the queue, and repeated failure sends it to a dead letter.
+- **`gantt-swarm-tracker` is a weak source.** It records progress events and enforces no state changes.
+- **A line on the cards page was wrong.** It said confined execution was already proved in Lean and
+  Verus. The Lean proofs cover abstract models and not the code, and no Verus is used. It is corrected.
+- **Formal verification results are not a new domain.** Proved, refuted, bounded only and unknown fit
+  the verdicts of `assessment` with three additions: the bound a check reached, the counterexample trace
+  and the method used.
+- **Credential custody stays parked.** Its sources enforce good rules and hold no recorded inventory.
+- **Control assurance has a gap.** It maps controls to controls. It cannot yet say that a weakness or
+  an attack technique maps to a control.
+
+The script reads type definitions in common languages. It does not read Markdown, shell, C, Haskell,
+Lean or most configuration files, and it cannot see a status kept as a plain string. So "nothing new"
+means no new type names, not that a repository was read. Three repositories it ranked were left unread
+because they feed topics already parked, and two were skipped for privacy.
+
+The survey is complete: 59 repositories read in depth over four phases, each batch checked by a second
+reader, and 164 scanned by script.
+
 ## Update, 23 December 2026
 
 The first phase of a deeper survey read the schemas, types, rules and data in the 25 repositories behind

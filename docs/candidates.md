@@ -9,8 +9,9 @@ the reasoner. Repositories are under `github.com/bsommers` unless another owner 
 
 Work items, leases, attempts, handoffs and progress events when several agents share a queue.
 
-- **Sources:** `iwq`, `iwq-umbrella`, `iwq-dispatcher`, `build-tracker`, `gantt-swarm-tracker`,
-  `mad`, `coordinator`, `nonont1010/meta-dev-trackers`, `game-factory-gateway`
+- **Sources:** `iwq`, `iwq-umbrella`, `iwq-dispatcher`, `build-tracker`, `mad`, `coordinator`,
+  `nonont1010/meta-dev-trackers`, `game-factory-gateway`, `game-factory-lines`, `aibterm`.
+  `gantt-swarm-tracker` adds progress events only
 - **Terms:** idea item, lease claim, lease owner, lease epoch, heartbeat, reaped, requeued, dead
   letter, dispatch plan, execution result
 - **Questions:** Who holds this item, under which epoch? Which items were reaped or dead-lettered, after
@@ -21,8 +22,9 @@ Work items, leases, attempts, handoffs and progress events when several agents s
   permits, not a quality of the worker
 - **Reuse:** PROV-O. Extends `sd:WorkItem` and `sd:AgentSoftware`
 - **OntoLogic:** yes. Lease, retry and handoff policies can conflict
-- **Data:** progress events only. No recorded claim, lease, expiry or handoff was found, so lease examples
-  must be invented or recorded from new runs
+- **Data:** progress events only. No recorded claim, lease, expiry, gate decision or handoff was found in
+  any of the 59 repositories read. Two public repositories hold a handoff note in prose. The tools do
+  not log claims or acknowledgements, so a trace needs a recorder added to a run
 - **Public sources cover** work items, leases, attempts and events. Handoff, rollback and blocking rest on
   unpublished work, so their terms have to be restated here
 - **Risk:** the source tools use different status names. Keep item, attempt, claim, run and event states
@@ -33,6 +35,15 @@ Work items, leases, attempts, handoffs and progress events when several agents s
   unable to have billed (`src/orchestrate.mjs`). Unpublished work adds a claim on files rather than on
   an item, rollback of a failed merge, and stop, pause and resume. It also has a lease that nothing
   calls: do not count it as working behaviour. No source has a recorded trace yet
+- **Added by the last survey phase, 26 December 2026:** `aibterm` leases a message to one reader, with a
+  lease token, a lease expiry, a delivery count, a delivery limit and a dead-letter reason
+  (`crates/aibterm-core/src/command.rs`). Expiry puts the message back at the front of the queue. The
+  token is optional when a message is acknowledged, so a module must not assume one. So there are three
+  things a lease can be on: a work item, a message and a set of files. Keep them apart.
+  `game-factory-lines` is where the nine run states and their table of allowed changes come from; the
+  gateway carries a copy. Unpublished work adds gates of four kinds, with approval, denial and bypass
+  events, a budget ledger, attempts that are charged or not, and a run that is frozen. Its approval
+  records name no approver
 
 ### 2. Code weakness findings (`code-weakness`)
 
@@ -133,7 +144,8 @@ Papers, passages, concepts, citations and reading state.
   routes can form a loop. The code checks neither. `bil` already covers protocol states
 - **Checked against the code, 26 December 2026:** nothing in the sources models equipment or an
   industrial protocol, so this is message routing; the name should change when it is built. No source
-  identifies a client: the allowlist belongs to a server process. `bil` was not part of this check
+  identifies a client: the allowlist belongs to a server process. `bil` holds one model of exactly-once
+  delivery with 14 transitions, and nothing else about messaging
 - **Also serves:** the IoT domain on the `BFO-4-tier` roadmap
 
 ### 6. Agent tools and capabilities (`agent-capability`)
@@ -243,12 +255,14 @@ Papers, passages, concepts, citations and reading state.
 
 | Topic | Sources | Decision |
 |---|---|---|
-| Credential custody | `mgtls` | Good terms, no data. Only ever publish invented instances |
+| Credential custody | `mgtls`; a second source is unpublished | Enforced rules, no recorded inventory. When it is needed, use `assessment` and the existing modules first. Only ever publish invented instances |
 | Generative media | `audio-build-subsys`, `ai-audio-pipeline`, `tripo3d-build-subsys`, `blender-swarm-kit` | Add cost, provenance and quality checks to the existing modules; move media-neutral asset classes to Tier 2 |
 | Model costs and routing | `token-finops`, `mad`, `metaharness` | A few classes in `agent-work`; prices are Tier 4 |
 | Enterprise architecture | `nonont1010/ariadne` | Revisit after `compute-infra` |
 | Laser fabrication | `kerf` | One repository and one machine; GPL-3.0 source |
 | Diagrams and charts | `diagrams-as-code`, `lumagrid` | At most a small part of `information-asset` |
-| Confined execution | `nonont1010/bilkrnl` | Already proved in Lean and Verus |
-| What an agent may do, and who approved it | `game-factory-gateway`; the strongest source is unpublished | Waits on a third party's licence terms. Until then put approval grants in `agent-capability` and gate results in `agent-work`, both using `assessment` |
+| Confined execution | `nonont1010/bilkrnl` | Its Lean proofs cover abstract models, not the code, and it uses no Verus. An earlier version of this row said otherwise. Its results can be recorded with `assessment` |
+| Formal verification results | `bil`, `nonont1010/bilkrnl` | Not a domain. Proved, refuted, bounded only and unknown fit the verdicts of `assessment` with three additions: the bound a check reached, the counterexample trace, and the method. Neither source commits result records |
+| Mapping a weakness or a technique to a control | unpublished | `control-assurance` maps controls to controls only. Add this mapping when one with a stated source exists. The one found states none |
+| What an agent may do, and who approved it | `game-factory-gateway`; the strongest source is unpublished | Waits on a third party's licence terms. Until then put approval grants in `agent-capability` and gate results in `agent-work`, both using `assessment`. No source read so far records who approved |
 | Asset licence and release gate | `game-factory` | Tier 2 already has licence, content hash, version and lock manifest. Add the gate itself: licence status, a clearance verdict through `assessment`, and withdrawal |

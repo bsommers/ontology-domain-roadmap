@@ -14,14 +14,17 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
 - [ ] **0.4 Add the domain bar** below to `ocat check`, following `contract.py` in `BFO-4-tier`.
 - [ ] **0.5 One set of modules.** `mydevcli` ADR 0007 should use the catalog's modules rather than define
   its own. The record needs changing in that repository.
-- [ ] **0.6 Survey in depth.** *In progress.* The first survey judged many repositories by their README and file list.
+- [x] **0.6 Survey in depth.** Done 26 December 2026. The first survey judged many repositories by their README and file list.
   Read schemas, types, rules and data in priority order, and update the ranking after each phase.
   Phase 1, the 25 source repositories for wave 1, is done.
   Phase 2, twelve high-scoring repositories that had never been opened, is done (26 December 2026). The
   [report](report.md) says what changed.
   Phase 3, the thirteen repositories behind waves 2 and 3, is done (26 December 2026). It corrected five
-  candidate cards and set the order of wave 2. Phase 4 is left: a script that pulls type, table and enum
-  names from every remaining repository, so that only those with new vocabulary are read.
+  candidate cards and set the order of wave 2.
+  Phase 4 is done (26 December 2026). A script pulled type, table and enum names from the 164
+  repositories left, and the nine with the most new vocabulary were read. In all, 59 repositories were
+  read in depth and checked by a second reader. Three ranked repositories were left unread because they
+  feed topics already parked.
 
 0.2 comes before any domain. 0.3 comes before every domain except 1 and 4.
 
@@ -34,6 +37,10 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
   *The first two are done, 26 December 2026 (version 0.3.0):* an assessment says when it started and
   ended, and a verdict can be "partly met", which needs evidence, or "not applicable", which needs a
   reason. The SARIF importer keeps scan times.
+- [ ] **0.9 Additions the survey suggests for modules already built.** Do each when a source with real
+  records is imported, not before. `assessment`: the bound a bounded check reached, a counterexample
+  trace, and the method used, for verification results. `control-assurance`: a mapping from a weakness
+  or an attack technique to a control, with its source.
 - [ ] **0.8 Refresh the game modules from their source.** Found by survey phase 2. `game-factory` has 51
   actions, 11 kinds and 13 relations, and its `gm` and `gf` vocabularies are at 1.2.0; the catalog holds
   50, 8, 8 and 1.0.0. `ocat convert-game` rejects one current template: its game name is not a
@@ -49,6 +56,9 @@ The numbers stay the same so that references still work.
 
 - [ ] **1.1 `agent-work`**. No longer the pilot. The lease rules are good, but no real claim or lease has
   been recorded, and handoff has no public source. Record traces from a few runs first.
+  *Checked again, 26 December 2026:* none of the 59 repositories read holds such a record, and the
+  tools do not log claims or acknowledgements. A trace needs a recorder added to a run. This item waits
+  for a decision on who records it.
 - [x] **1.2 `code-weakness`**: built first. Done 26 December 2026 and published at
   <https://bsommers.github.io/ontology-catalog/tier3/code-weakness>: 11 classes, 19 rules, five
   competency questions, and `ocat convert-sarif`, which imports SARIF 2.1.0. Tried on 36 real SARIF
