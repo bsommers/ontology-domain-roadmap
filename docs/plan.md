@@ -17,6 +17,8 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
 - [ ] **0.6 Survey in depth.** *In progress.* The first survey judged many repositories by their README and file list.
   Read schemas, types, rules and data in priority order, and update the ranking after each phase.
   Phase 1, the 25 source repositories for wave 1, is done.
+  Phase 2, twelve high-scoring repositories that had never been opened, is done (26 December 2026). The
+  [report](report.md) says what changed. Phase 3 reads the sources for waves 2 and 3.
 
 0.2 comes before any domain. 0.3 comes before every domain except 1 and 4.
 
@@ -29,6 +31,13 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
   *The first two are done, 26 December 2026 (version 0.3.0):* an assessment says when it started and
   ended, and a verdict can be "partly met", which needs evidence, or "not applicable", which needs a
   reason. The SARIF importer keeps scan times.
+- [ ] **0.8 Refresh the game modules from their source.** Found by survey phase 2. `game-factory` has 51
+  actions, 11 kinds and 13 relations, and its `gm` and `gf` vocabularies are at 1.2.0; the catalog holds
+  50, 8, 8 and 1.0.0. `ocat convert-game` rejects one current template: its game name is not a
+  lowercase slug, and it uses one action the catalog lacks. Two definitions also differ from the
+  running code: an approval there is a pattern in a policy file, not a person's grant, and a gateway
+  job is one capability call, not a span of stations. *Done when* the snapshot matches the source, the
+  converter accepts every game the factory ships, and both definitions say which of the two they follow.
 
 ## Wave 1
 
@@ -85,7 +94,8 @@ different ways; a shared Tier 2 term may be worth adding.
 ## Wave 2
 
 - [ ] **2.1 `industrial-messaging`**
-- [ ] **2.2 `agent-capability`**, sharing agent and tool terms with 1.1
+- [ ] **2.2 `agent-capability`**, sharing agent and tool terms with 1.1. Survey phase 2 gave it the best
+  evidence in wave 2. The order of wave 2 is set after phase 3
 - [ ] **2.3 `compute-infra`**
 
 ## Wave 3

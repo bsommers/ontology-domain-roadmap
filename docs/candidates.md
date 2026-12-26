@@ -10,7 +10,7 @@ the reasoner. Repositories are under `github.com/bsommers` unless another owner 
 Work items, leases, attempts, handoffs and progress events when several agents share a queue.
 
 - **Sources:** `iwq`, `iwq-umbrella`, `iwq-dispatcher`, `build-tracker`, `gantt-swarm-tracker`,
-  `mad`, `coordinator`, `nonont1010/meta-dev-trackers`
+  `mad`, `coordinator`, `nonont1010/meta-dev-trackers`, `game-factory-gateway`
 - **Terms:** idea item, lease claim, lease owner, lease epoch, heartbeat, reaped, requeued, dead
   letter, dispatch plan, execution result
 - **Questions:** Who holds this item, under which epoch? Which items were reaped or dead-lettered, after
@@ -27,6 +27,12 @@ Work items, leases, attempts, handoffs and progress events when several agents s
   unpublished work, so their terms have to be restated here
 - **Risk:** the source tools use different status names. Keep item, attempt, claim, run and event states
   apart. A failed attempt is not a voluntary release, and an expired lease can requeue or dead-letter
+- **Added by the second survey phase, 26 December 2026:** `game-factory-gateway` has runs, stations and
+  attempts, nine states with a table of allowed changes, a run lock and a cancel that first proves which
+  process it is stopping. Its rule: retry only if the call is retryable, and either safe to repeat or
+  unable to have billed (`src/orchestrate.mjs`). Unpublished work adds a claim on files rather than on
+  an item, rollback of a failed merge, and stop, pause and resume. It also has a lease that nothing
+  calls: do not count it as working behaviour. No source has a recorded trace yet
 
 ### 2. Code weakness findings (`code-weakness`)
 
@@ -124,14 +130,25 @@ Papers, passages, concepts, citations and reading state.
 
 ### 6. Agent tools and capabilities (`agent-capability`)
 
-- **Sources:** `dfind`, `mcp-forge`, `swe-skills-2`, `iwq-dispatcher`. The best data is unpublished
+- **Sources:** `game-factory-gateway`, `agent-manager-fe`, `dfind`, `mcp-forge`, `swe-skills-2`,
+  `iwq-dispatcher`. The data on evidence grades and skills is unpublished
 - **Terms:** tool, MCP server, entry point, platform, capability claim, evidence grade, verification
-  command
-- **Questions:** What provides this capability on this platform? Which claims lack evidence?
-- **First rule:** proposed: a capability described as operational has evidence that points to a real file
+  command. From the second survey phase: service, capability, mode (fake, offline or real), risk class,
+  approval need, cost model, policy decision, read-only and destructive operation, skill, allowed tools
+- **Questions:** What provides this capability on this platform? Which claims rest only on the lowest
+  evidence grade? Which capabilities can spend money, and which need approval in which mode? Which check
+  refused this call?
+- **First rule:** a call that can bill needs a cost cap (`game-factory-gateway`, `src/policy.mjs`).
+  Also enforced there: a policy file found in a project may only tighten the policy. Still proposed:
+  a capability described as operational has evidence that points to a real file
+- **Data:** 4 service descriptors with 159 capabilities, two of them proposed, in
+  `game-factory-gateway`. 12 operations in `agent-manager-fe`, one destructive and four read-only.
+  Unpublished: 199 skill files and 70 graded claims. No record of a skill or capability being used
 - **Placement:** what a tool *can do* is not a CCO agent capability, because software is not an agent in
   CCO. Model the claim as information about the software
-- **OntoLogic:** yes, for tool permission policies
+- **OntoLogic:** yes, for tool permission policies. Allow and deny lists, approval rules and per-surface
+  limits can contradict each other before any call is made
+- **Risk:** an approval in these sources names no person. Do not model it as a person's permission
 
 ### 7. Compute and build infrastructure (`compute-infra`)
 
@@ -149,12 +166,16 @@ Papers, passages, concepts, citations and reading state.
 
 ### 8. AI trust testing (`ai-trust-testing`)
 
-- **Sources:** `ai-testing-harness`, `security-controls` (AI overlays), `mydevcli`
+- **Sources:** `ai-testing-harness`, `security-controls` (AI overlays), `mydevcli`,
+  `bilterm-visual-regression`
 - **Terms:** target, test case, pillar, verdict, skip reason, request budget, injection task
 - **Questions:** Which tests never ran on this target, and why? Which failures persist?
 - **First rule:** a skipped test states a reason (proposed from the harness's `skip_reason` field)
 - **Reuse:** OWASP AI Testing Guide, MITRE ATLAS, NIST AI RMF
 - **Waits for:** `assessment`, control assurance, and saved run reports
+- **Data:** `bilterm-visual-regression` holds 48 recorded answers from a vision model about screenshots,
+  with the right answers: 8 frames, 3 runs and 2 wordings of each question. It is one scene and one model
+  version, so it shows the shape of a judged answer and little else
 
 ### 9. Authorship and factual fidelity (`authorship`)
 
@@ -187,3 +208,5 @@ Papers, passages, concepts, citations and reading state.
 | Laser fabrication | `kerf` | One repository and one machine; GPL-3.0 source |
 | Diagrams and charts | `diagrams-as-code`, `lumagrid` | At most a small part of `information-asset` |
 | Confined execution | `nonont1010/bilkrnl` | Already proved in Lean and Verus |
+| What an agent may do, and who approved it | `game-factory-gateway`; the strongest source is unpublished | Waits on a third party's licence terms. Until then put approval grants in `agent-capability` and gate results in `agent-work`, both using `assessment` |
+| Asset licence and release gate | `game-factory` | Tier 2 already has licence, content hash, version and lock manifest. Add the gate itself: licence status, a clearance verdict through `assessment`, and withdrawal |

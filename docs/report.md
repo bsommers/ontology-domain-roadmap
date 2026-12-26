@@ -2,6 +2,37 @@
 
 22 December 2026
 
+## Update, 26 December 2026
+
+Three wave 1 domains are now in the catalog: code weakness findings, control assurance and scholarly
+knowledge. Agent work is the one left. The [plan](plan.md) has the details.
+
+The second phase of the deeper survey read twelve repositories that scored high on their file tree but
+had never been opened. A second reader checked 194 citations against the files: 177 were right, 16 partly
+right and 1 wrong. The wrong one said a project had no lease of its own, so that part was read again. No
+repository code was run. It changed these judgements:
+
+- **The game modules are behind their source.** `game-factory` now has 51 actions, all implemented, with
+  11 kinds and 13 relations. The catalog's snapshot has 50 actions, 8 kinds and 8 relations. `ocat
+  convert-game` converts one current game and rejects a current template. Plan item 0.8 refreshes it.
+- **Agent tools and capabilities now has the best evidence in wave 2.** `game-factory-gateway` declares
+  159 capabilities, each with a risk class, a cost model and an approval need, and its policy engine
+  names the check that refused a call. `agent-manager-fe` marks each operation as read-only or
+  destructive. Unpublished work adds 199 skill files and 70 capability claims with evidence grades.
+- **Agent work gains rules but still has no traces.** The gateway retries a failed call only when it is
+  safe to repeat or cannot have billed. Unpublished work enforces file ownership within a wave and rolls
+  back a failed merge. None of the twelve repositories holds a recorded claim, lease or approval.
+- **One possible new domain is not ranked yet:** what an agent may do, and who approved it. Its strongest
+  source is unpublished and waits on a third party's licence terms. In the other sources an approval
+  names no person: one is a pattern in a policy file, one can be skipped with a flag, and one is not
+  implemented.
+- **AI trust testing gains a small data set:** 48 recorded answers from a vision model, with the right
+  answers, in `bilterm-visual-regression`.
+- **Four of the twelve add nothing.** One is a subset of another, one is a validator with placeholder
+  ontologies, one is a simulated pipeline and one is a spreadsheet tool.
+- **The file-tree score misleads.** The second-highest score in the whole survey belongs to the
+  repository that is a subset of another.
+
 ## Update, 23 December 2026
 
 The first phase of a deeper survey read the schemas, types, rules and data in the 25 repositories behind
@@ -38,8 +69,8 @@ The last has no public repositories, so it contributed nothing. This report name
 repositories. Where a domain's evidence is mostly unpublished, it says so without details.
 
 Coverage was uneven. Repositories with schemas, enums, database constraints or data were read closely.
-Many others were judged from their README and file list. Games were left out because they are already
-modelled.
+Many others were judged from their README and file list. Games were left out at first because they are
+already modelled. The second phase of the deeper survey read them, and found the model behind its source.
 
 ## What exists today
 
