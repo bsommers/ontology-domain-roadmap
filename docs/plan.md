@@ -10,7 +10,7 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
   `catalog.json`, and `ocat check` validates every example against all of them.
 - [x] **0.3 Tier 2 `assessment`.** Done 23 December 2026 and published at
   <https://bsommers.github.io/ontology-catalog/tier2/assessment>. A game build check and a scanner
-  finding both use it. Severity and how sure a finding is came with 1.2 (see 0.7); time is still missing.
+  finding both use it. Severity, time and two more verdict values came later (see 0.7).
 - [ ] **0.4 Add the domain bar** below to `ocat check`, following `contract.py` in `BFO-4-tier`.
 - [ ] **0.5 One set of modules.** `mydevcli` ADR 0007 should use the catalog's modules rather than define
   its own. The record needs changing in that repository.
@@ -20,13 +20,15 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
 
 0.2 comes before any domain. 0.3 comes before every domain except 1 and 4.
 
-- [ ] **0.7 Extend `assessment`.** The sources need three things it lacks: when an assessment was made, a
+- [x] **0.7 Extend `assessment`.** The sources need three things it lacks: when an assessment was made, a
   way to say "partially satisfied" and "not applicable", and severity and confidence on findings. Add the
   first two before 1.3 and the last with 1.2.
   *The last is done, 26 December 2026 (version 0.2.0):* a finding has severity ratings, each on a named
   scale, and a rating mapped from another one says which. "Confidence" meant three things in the
   sources, so no property has that name: there is a proof level, a probability, and the mapping link.
-  The first two are still to do.
+  *The first two are done, 26 December 2026 (version 0.3.0):* an assessment says when it started and
+  ended, and a verdict can be "partly met", which needs evidence, or "not applicable", which needs a
+  reason. The SARIF importer keeps scan times.
 
 ## Wave 1
 
