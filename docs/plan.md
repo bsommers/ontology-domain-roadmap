@@ -42,14 +42,17 @@ The numbers stay the same so that references still work.
   competency questions, and `ocat convert-sarif`, which imports SARIF 2.1.0. Tried on 36 real SARIF
   files: 1,411 results became 1,411 findings. Left for later: the role of a place in a flow (source,
   sink, sanitizer), technique mappings with their source, samples that span files, and scan times.
-- [ ] **1.3 `control-assurance`**: generate Tier 4 controls from the OSCAL-derived index. It now carries the
+- [x] **1.3 `control-assurance`**: generate Tier 4 controls from the OSCAL-derived index. It now carries the
   first OntoLogic companion, for overlays and the second-reviewer rule.
   *Module built, 26 December 2026,* and published at
   <https://bsommers.github.io/ontology-catalog/tier3/control-assurance>: 19 classes, 41 rules, five
   competency questions and an invented example. It needed nothing new in `assessment` beyond 0.3.0.
   *Whole catalog imported, 26 December 2026:* `ocat convert-controls` builds tier 4 data from NIST's own
   OSCAL catalog, version 5.2.0: 300 controls, 714 enhancements, 20 families and 182 withdrawn
-  identifiers, with no change to a rule. Still to do before this item closes: the OntoLogic companion.
+  identifiers, with no change to a rule.
+  *Logic companion added, 26 December 2026:* `ocat logic` writes the module's declarations from its
+  Turtle, with real IRIs; four of the module's rules are stated by hand; four conflict files fail and
+  their four near-miss twins pass, with Z3 and with CVC5 on OntoLogic 1.8.3. Done.
 - [x] **1.4 `scholarly`**: write a converter for the existing JSON graphs, which need cleaning first.
   Independent of 1.2 and 1.3. Done 26 December 2026 and published at
   <https://bsommers.github.io/ontology-catalog/tier3/scholarly>: 15 classes, 30 rules of which 7 are
@@ -65,6 +68,13 @@ The numbers stay the same so that references still work.
 `policy.logic` in 1.3 find anything SHACL did not? If not, drop OntoLogic from the later domains.
 So far: 1.2 needed new terms in `assessment` (severity, proof level, probability) and no change to the
 terms it had.
+Answer, 26 December 2026. `assessment` served both, with additions and no change to a term it had: 1.2
+needed severity, proof level and probability, and 0.3.0 added assessment times and two verdict values
+before 1.3 was built. `policy.logic` found one kind of thing SHACL cannot: a written policy that
+clashes with the module's rules before any data exists. It rejected four such policies. It found no
+fault in the module's own rules and does not show them complete or right. So OntoLogic stays a
+companion for domains whose policies can clash, and only those. `scholarly` has none and has no
+companion.
 
 **Also in the catalog.** Two Tier 3 modules were added on 26 December 2026 outside this plan:
 `repo-ecosystem` (repositories, owners, packages and the evidence for how they depend on each other)
@@ -127,9 +137,27 @@ its own plan in the OntoLogic repository. They do not block the domains.
 - [ ] **O6 Closed-world checks on data.** Let a file declare that a relation's facts are complete, so
   nobody writes "there are no other reviews" by hand. *Done when* `facts-self-approved.logic` fails
   with that one declaration.
-- [ ] **O7 Turtle to `.logic`.** Generate class declarations from an OWL module, with real IRIs.
-  Needed for 1.3; it can live in `ocat` if that is quicker.
+- [x] **O7 Turtle to `.logic`.** Generate class declarations from an OWL module, with real IRIs.
+  Needed for 1.3; it can live in `ocat` if that is quicker. Done in the catalog as `ocat logic`,
+  26 December 2026. OntoLogic itself still has no such command.
 - [ ] **O8 Rebase the 19 domain examples** on the shared BFO file, after O1 and O2. Expect some to fail.
+
+**Found while building the companion for 1.3, on version 1.8.3**
+
+- [ ] **O9 An unknown name is an error.** A misspelt class, relation or individual is accepted. The run
+  exits 0, sometimes with a note that an axiom was not sent to the solver, and a conflict that
+  depended on the name disappears. The catalog now checks names itself. *Done when* a file that uses
+  an undeclared name fails.
+- [ ] **O10 Exit codes that mean one thing.** Exit 0 can hide a skipped axiom. Exit 1 can be a
+  contradiction, an empty class, a parse error, or an encoding error: under the plain C locale the
+  tool stops on its own output. *Done when* each outcome has its own code and the output is UTF-8
+  whatever the locale.
+- [ ] **O11 Use what is declared.** Domains and ranges are parsed but not sent to the solver, and two
+  names are not taken to be two things, so the generated declarations carry 32 axioms that say
+  which individuals differ. *Done when* a domain violation is found and distinct names can be
+  switched on.
+- [ ] **O12 Small gaps.** `def-concept` takes one parent. `>=` and `<=` are not sent to the solver;
+  only `gte` and `lte` reach the linter. There is no `--version` option. *Done when* each works.
 
 After O1 to O4, rerun the comparison and revisit the choice of language.
 
