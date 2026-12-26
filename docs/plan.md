@@ -47,7 +47,9 @@ The numbers stay the same so that references still work.
   *Module built, 26 December 2026,* and published at
   <https://bsommers.github.io/ontology-catalog/tier3/control-assurance>: 19 classes, 41 rules, five
   competency questions and an invented example. It needed nothing new in `assessment` beyond 0.3.0.
-  Still to do before this item closes: the generator for the whole index, and the OntoLogic companion.
+  *Whole catalog imported, 26 December 2026:* `ocat convert-controls` builds tier 4 data from NIST's own
+  OSCAL catalog, version 5.2.0: 300 controls, 714 enhancements, 20 families and 182 withdrawn
+  identifiers, with no change to a rule. Still to do before this item closes: the OntoLogic companion.
 - [ ] **1.4 `scholarly`**: write a converter for the existing JSON graphs, which need cleaning first.
   Independent of 1.2 and 1.3.
 
