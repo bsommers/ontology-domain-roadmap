@@ -33,6 +33,36 @@ repository code was run. It changed these judgements:
 - **The file-tree score misleads.** The second-highest score in the whole survey belongs to the
   repository that is a subset of another.
 
+The third phase read the thirteen repositories behind waves 2 and 3 and tested each candidate card
+against the code. A second reader checked 206 citations: 194 were right, 10 partly right and 2 wrong. One
+wrong citation was a line number. The other was a statement about where a sample text came from, which
+the repository's own notes contradict. No conclusion rested on either. It changed these judgements:
+
+- **Four of the five cards tested stated their first rule wrongly.** One cited the wrong file and held
+  for one tool only. One was not enforced and repeated a rule `assessment` already has. One was stricter
+  than the code, which reports and does not block. One holds by construction. The
+  [cards](candidates.md) are corrected.
+- **Industrial messaging is message routing.** The sources have brokers, topics, routes, verdicts and
+  dead letters. They have no equipment and no industrial protocol.
+- **Compute and build infrastructure cannot answer its lead question.** No source says what a host can
+  build. The sources do say which hosts can run a recipe on a repository, and what depends on what.
+- **Condition monitoring named the wrong source.** The public repository it named is a general spectrum
+  analyzer. The evidence is unpublished: alarm episodes judged against failures within a horizon, with
+  stored results for 328 units.
+- **Decision C has evidence now.** The Common Core Ontologies already have sensor, pump, motor, bearing,
+  measurement, act of maintenance, warning message and telemetry process. They lack failure, failure mode
+  and the three effectiveness ratios. IOF Core has not been checked yet.
+- **OntoLogic has a use in one of the four domains asked.** Message routing has policies that can clash:
+  a route under a deny pattern can never fire, and two routes can loop. Compute, authorship and AI trust
+  testing have none.
+- **No domain in waves 2 and 3 has recorded real activity.** There is no recorded message traffic, build
+  job, test run or sentence-to-fact trace. What exists is generated test vectors, declarations, test
+  fixtures and benchmark results. Four domains now wait on records that only a run can produce: agent
+  work, AI trust testing, authorship, and per-alarm records for condition monitoring.
+- **Wave 2 has an order:** agent tools and capabilities, then message routing, then compute and build
+  infrastructure. The first has real declarations and a policy engine. The second has strong rules and
+  generated vectors. The third has declarations and no job history.
+
 ## Update, 23 December 2026
 
 The first phase of a deeper survey read the schemas, types, rules and data in the 25 repositories behind

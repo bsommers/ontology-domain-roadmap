@@ -18,7 +18,10 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
   Read schemas, types, rules and data in priority order, and update the ranking after each phase.
   Phase 1, the 25 source repositories for wave 1, is done.
   Phase 2, twelve high-scoring repositories that had never been opened, is done (26 December 2026). The
-  [report](report.md) says what changed. Phase 3 reads the sources for waves 2 and 3.
+  [report](report.md) says what changed.
+  Phase 3, the thirteen repositories behind waves 2 and 3, is done (26 December 2026). It corrected five
+  candidate cards and set the order of wave 2. Phase 4 is left: a script that pulls type, table and enum
+  names from every remaining repository, so that only those with new vocabulary are read.
 
 0.2 comes before any domain. 0.3 comes before every domain except 1 and 4.
 
@@ -93,15 +96,21 @@ different ways; a shared Tier 2 term may be worth adding.
 
 ## Wave 2
 
-- [ ] **2.1 `industrial-messaging`**
-- [ ] **2.2 `agent-capability`**, sharing agent and tool terms with 1.1. Survey phase 2 gave it the best
-  evidence in wave 2. The order of wave 2 is set after phase 3
-- [ ] **2.3 `compute-infra`**
+**Build order: 2.2, 2.1, 2.3.** Set 26 December 2026 after the third phase of the deep survey. The
+numbers stay the same so that references still work.
+
+- [ ] **2.1 `industrial-messaging`**. Second. Strong rules and generated test vectors, but nothing in
+  the sources is industrial: build it as message routing and rename it then. A small OntoLogic
+  companion fits: routes against deny patterns, and routes that loop.
+- [ ] **2.2 `agent-capability`**, sharing agent and tool terms with 1.1. First. It has 159 declared
+  capabilities and a policy engine in public sources, and policies that can clash.
+- [ ] **2.3 `compute-infra`**. Third. Declarations and test fixtures only, and no job history. No
+  OntoLogic companion.
 
 ## Wave 3
 
-- [ ] **3.1 `ai-trust-testing`**, after 1.3
-- [ ] **3.2 `authorship`**, after 1.4
+- [ ] **3.1 `ai-trust-testing`**, after 1.3. No saved run report exists, so record a run first.
+- [ ] **3.2 `authorship`**, after 1.4. No sentence-to-fact trace is committed, so record one first.
 - [ ] **3.3 `condition-monitoring`**, after decision C
 
 ## The bar for a domain
@@ -177,7 +186,7 @@ After O1 to O4, rerun the comparison and revisit the choice of language.
 |---|---|---|
 | A | Is `ontology-catalog` the single home? | Yes, 23 December 2026 |
 | B | May domains based on unpublished work be public? | Yes, 23 December 2026. Source repositories stay unnamed, and examples are invented |
-| C | IOF Core or CCO beneath manufacturing domains? | **Open.** Suggested: stay on CCO and bridge to IOF. Needed by 3.3 |
+| C | IOF Core or CCO beneath manufacturing domains? | **Open.** Suggested: stay on CCO and bridge to IOF. Needed by 3.3. Checked 26 December 2026: CCO has sensor, pump, motor, bearing, measurement, act of maintenance, warning message and telemetry process, and lacks failure, failure mode and the effectiveness ratios. IOF Core is still to check |
 | D | Licence file for `ontology-catalog` | Apache-2.0, added 23 December 2026 |
 
 ## What the findings changed
