@@ -56,6 +56,9 @@ Scanner findings, taint paths, suppressions, and how well detectors do on labell
 
 ### 3. Control assurance (`control-assurance`)
 
+**Built, 26 December 2026:** <https://bsommers.github.io/ontology-catalog/tier3/control-assurance>. The
+card below is the proposal as it stood before the build.
+
 Security controls, baselines, overlays, implementation claims, assessments and evidence.
 
 - **Sources:** `security-controls`, `security-assurance`; `secure-design-patterns` adds only a little
@@ -79,6 +82,9 @@ Security controls, baselines, overlays, implementation claims, assessments and e
   as classes. Check hand-picked baselines against the NIST-derived index when importing
 
 ### 4. Scholarly knowledge (`scholarly`)
+
+**Built, 26 December 2026:** <https://bsommers.github.io/ontology-catalog/tier3/scholarly>. The card
+below is the proposal as it stood before the build.
 
 Papers, passages, concepts, citations and reading state.
 

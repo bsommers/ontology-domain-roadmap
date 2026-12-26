@@ -50,8 +50,16 @@ The numbers stay the same so that references still work.
   *Whole catalog imported, 26 December 2026:* `ocat convert-controls` builds tier 4 data from NIST's own
   OSCAL catalog, version 5.2.0: 300 controls, 714 enhancements, 20 families and 182 withdrawn
   identifiers, with no change to a rule. Still to do before this item closes: the OntoLogic companion.
-- [ ] **1.4 `scholarly`**: write a converter for the existing JSON graphs, which need cleaning first.
-  Independent of 1.2 and 1.3.
+- [x] **1.4 `scholarly`**: write a converter for the existing JSON graphs, which need cleaning first.
+  Independent of 1.2 and 1.3. Done 26 December 2026 and published at
+  <https://bsommers.github.io/ontology-catalog/tier3/scholarly>: 15 classes, 30 rules of which 7 are
+  warnings, five competency questions, and `ocat convert-reading`. The converter reads the corpus file
+  and the topic tree, not the graph file, which repeats the same facts with more errors. Tried on two
+  real collections of 55 and 336 documents: one passes every rule, the other has one identifier on
+  two different works. An asserted "cites" is recorded as "related to"; no source has a citation
+  checked against a reference list. Left for later: passages and prior-art comparisons, versions of a
+  work, and mappings to outside vocabularies. No OntoLogic companion: nothing in it can clash
+  without data.
 
 **Checkpoint.** Before wave 2, answer: did `assessment` serve both 1.2 and 1.3 unchanged? Did
 `policy.logic` in 1.3 find anything SHACL did not? If not, drop OntoLogic from the later domains.
