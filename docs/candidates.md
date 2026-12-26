@@ -30,6 +30,9 @@ Work items, leases, attempts, handoffs and progress events when several agents s
 
 ### 2. Code weakness findings (`code-weakness`)
 
+**Built, 26 December 2026:** <https://bsommers.github.io/ontology-catalog/tier3/code-weakness>. The card
+below is the proposal as it stood before the build.
+
 Scanner findings, taint paths, suppressions, and how well detectors do on labelled samples.
 
 - **Sources:** `flowscope`, `kaleidoscan`, `synth`, `security-skills`

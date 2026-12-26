@@ -10,7 +10,7 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
   `catalog.json`, and `ocat check` validates every example against all of them.
 - [x] **0.3 Tier 2 `assessment`.** Done 23 December 2026 and published at
   <https://bsommers.github.io/ontology-catalog/tier2/assessment>. A game build check and a scanner
-  finding both use it. Findings have no severity, confidence or time yet; add them with 1.2.
+  finding both use it. Severity and how sure a finding is came with 1.2 (see 0.7); time is still missing.
 - [ ] **0.4 Add the domain bar** below to `ocat check`, following `contract.py` in `BFO-4-tier`.
 - [ ] **0.5 One set of modules.** `mydevcli` ADR 0007 should use the catalog's modules rather than define
   its own. The record needs changing in that repository.
@@ -23,6 +23,10 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
 - [ ] **0.7 Extend `assessment`.** The sources need three things it lacks: when an assessment was made, a
   way to say "partially satisfied" and "not applicable", and severity and confidence on findings. Add the
   first two before 1.3 and the last with 1.2.
+  *The last is done, 26 December 2026 (version 0.2.0):* a finding has severity ratings, each on a named
+  scale, and a rating mapped from another one says which. "Confidence" meant three things in the
+  sources, so no property has that name: there is a proof level, a probability, and the mapping link.
+  The first two are still to do.
 
 ## Wave 1
 
@@ -31,8 +35,11 @@ The numbers stay the same so that references still work.
 
 - [ ] **1.1 `agent-work`**. No longer the pilot. The lease rules are good, but no real claim or lease has
   been recorded, and handoff has no public source. Record traces from a few runs first.
-- [ ] **1.2 `code-weakness`**: now first. It has the most labelled data and a standard import format.
-  Import from SARIF rather than from each scanner's own format.
+- [x] **1.2 `code-weakness`**: built first. Done 26 December 2026 and published at
+  <https://bsommers.github.io/ontology-catalog/tier3/code-weakness>: 11 classes, 19 rules, five
+  competency questions, and `ocat convert-sarif`, which imports SARIF 2.1.0. Tried on 36 real SARIF
+  files: 1,411 results became 1,411 findings. Left for later: the role of a place in a flow (source,
+  sink, sanitizer), technique mappings with their source, samples that span files, and scan times.
 - [ ] **1.3 `control-assurance`**: generate Tier 4 controls from the OSCAL-derived index. It now carries the
   first OntoLogic companion, for overlays and the second-reviewer rule.
 - [ ] **1.4 `scholarly`**: write a converter for the existing JSON graphs, which need cleaning first.
@@ -40,6 +47,14 @@ The numbers stay the same so that references still work.
 
 **Checkpoint.** Before wave 2, answer: did `assessment` serve both 1.2 and 1.3 unchanged? Did
 `policy.logic` in 1.3 find anything SHACL did not? If not, drop OntoLogic from the later domains.
+So far: 1.2 needed new terms in `assessment` (severity, proof level, probability) and no change to the
+terms it had.
+
+**Also in the catalog.** Two Tier 3 modules were added on 26 December 2026 outside this plan:
+`repo-ecosystem` (repositories, owners, packages and the evidence for how they depend on each other)
+and `code-mapping` (code graphs and the tools that build them). Read both before starting 2.3
+`compute-infra`. `repo-ecosystem` and `code-weakness` each say where in a file something is, in
+different ways; a shared Tier 2 term may be worth adding.
 
 ## Wave 2
 
