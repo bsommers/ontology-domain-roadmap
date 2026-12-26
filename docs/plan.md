@@ -44,6 +44,10 @@ The numbers stay the same so that references still work.
   sink, sanitizer), technique mappings with their source, samples that span files, and scan times.
 - [ ] **1.3 `control-assurance`**: generate Tier 4 controls from the OSCAL-derived index. It now carries the
   first OntoLogic companion, for overlays and the second-reviewer rule.
+  *Module built, 26 December 2026,* and published at
+  <https://bsommers.github.io/ontology-catalog/tier3/control-assurance>: 19 classes, 41 rules, five
+  competency questions and an invented example. It needed nothing new in `assessment` beyond 0.3.0.
+  Still to do before this item closes: the generator for the whole index, and the OntoLogic companion.
 - [ ] **1.4 `scholarly`**: write a converter for the existing JSON graphs, which need cleaning first.
   Independent of 1.2 and 1.3.
 

@@ -17,9 +17,10 @@ This repository holds decisions and evidence. The ontologies themselves go in `o
 ## In short
 
 - **Already built:** a small Tier 2 `assessment` module, because finding, evidence and verdict turn up
-  in most of the candidates and would otherwise be modelled again in each; and the first domain, code
-  weakness findings, with an importer for SARIF scan results.
-- **Build next, in this order:** control assurance, agent work orchestration, scholarly knowledge.
+  in most of the candidates and would otherwise be modelled again in each; the first domain, code
+  weakness findings, with an importer for SARIF scan results; and the second, control assurance.
+- **Build next, in this order:** the rest of control assurance (the whole control index, and its
+  OntoLogic companion), agent work orchestration, scholarly knowledge.
 - **Language:** OWL, SHACL and SPARQL stay the source of truth. Add an OntoLogic file only to domains
   whose policies can contradict each other.
 
