@@ -45,7 +45,7 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
   actions, 11 kinds and 13 relations, and its `gm` and `gf` vocabularies are at 1.2.0; the catalog holds
   50, 8, 8 and 1.0.0. `ocat convert-game` rejects one current template: its game name is not a
   lowercase slug, and it uses one action the catalog lacks. Two definitions also differ from the
-  running code: an approval there is a pattern in a policy file, not a person's grant, and a gateway
+  running code: an approval there is a pattern given when the gateway starts, not a person's grant, and a gateway
   job is one capability call, not a span of stations. *Done when* the snapshot matches the source, the
   converter accepts every game the factory ships, and both definitions say which of the two they follow.
 

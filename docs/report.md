@@ -24,8 +24,8 @@ repository code was run. It changed these judgements:
   back a failed merge. None of the twelve repositories holds a recorded claim, lease or approval.
 - **One possible new domain is not ranked yet:** what an agent may do, and who approved it. Its strongest
   source is unpublished and waits on a third party's licence terms. In the other sources an approval
-  names no person: one is a pattern in a policy file, one can be skipped with a flag, and one is not
-  implemented.
+  names no person: one is a pattern given on the command line or in an environment variable, one can be
+  skipped with a flag, and one is not implemented.
 - **AI trust testing gains a small data set:** 48 recorded answers from a vision model, with the right
   answers, in `bilterm-visual-regression`.
 - **Four of the twelve add nothing.** One is a subset of another, one is a validator with placeholder
