@@ -119,8 +119,8 @@ different ways; a shared Tier 2 term may be worth adding.
 **Build order: 2.2, 2.1, 2.3.** Set 26 December 2026 after the third phase of the deep survey. The
 numbers stay the same so that references still work.
 
-- [ ] **2.1 `industrial-messaging`**. Second. Strong rules and generated test vectors, but nothing in
-  the sources is industrial: build it as message routing and rename it then. A small OntoLogic
+- [ ] **2.1 `industrial-messaging`**. Second. Strong rules and generated test vectors, but almost
+  nothing in the sources is industrial: build it as message routing and rename it then. A small OntoLogic
   companion fits: routes against deny patterns, and routes that loop.
 - [x] **2.2 `agent-capability`.** Done 27 December 2026 and published at
   <https://bsommers.github.io/ontology-catalog/tier3/agent-capability>. It says what a service offers to a

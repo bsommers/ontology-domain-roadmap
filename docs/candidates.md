@@ -142,10 +142,18 @@ Papers, passages, concepts, citations and reading state.
 - **Reuse:** MQTT 5.0 as the reference
 - **OntoLogic:** a modest use. A route whose source lies under a deny pattern can never fire, and two
   routes can form a loop. The code checks neither. `bil` already covers protocol states
-- **Checked against the code, 26 December 2026:** nothing in the sources models equipment or an
-  industrial protocol, so this is message routing; the name should change when it is built. No source
-  identifies a client: the allowlist belongs to a server process. `bil` holds one model of exactly-once
-  delivery with 14 transitions, and nothing else about messaging
+- **Checked against the code, 26 December 2026, corrected 27 December 2026:** almost nothing in the
+  sources models equipment or an industrial protocol, so this is message routing; the name should
+  change when it is built. No source identifies a client: the allowlist belongs to a server process.
+  `bil` holds one model of exactly-once delivery with 14 transitions. That model follows MQTT 3.1.1, not
+  5.0, and it also classifies a 4 to 20 mA transmitter reading after NAMUR NE 43. That is the only
+  industrial content. An earlier version of this card said there was none
+- **Checked again before the build, 27 December 2026:** the vector files hold topic patterns, cases and
+  expected outcomes. They do not hold a route's brokers and targets or the firewall's configuration.
+  Those exist only as values in the code that generates the vectors. The code's word for blocking a
+  sender for a time is cool-down; "quarantine" appears only in the names of test steps. The code does
+  not check a deny pattern's form, and a message whose routes are all filtered out by content is
+  acknowledged and delivered nowhere
 - **Also serves:** the IoT domain on the `BFO-4-tier` roadmap
 
 ### 6. Agent tools and capabilities (`agent-capability`)

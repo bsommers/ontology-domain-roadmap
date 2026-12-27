@@ -43,7 +43,8 @@ the repository's own notes contradict. No conclusion rested on either. It change
   than the code, which reports and does not block. One holds by construction. The
   [cards](candidates.md) are corrected.
 - **Industrial messaging is message routing.** The sources have brokers, topics, routes, verdicts and
-  dead letters. They have no equipment and no industrial protocol.
+  dead letters. They have no equipment and no industrial protocol, apart from one model in `bil` that
+  classifies a 4 to 20 mA transmitter reading (corrected 27 December 2026).
 - **Compute and build infrastructure cannot answer its lead question.** No source says what a host can
   build. The sources do say which hosts can run a recipe on a repository, and what depends on what.
 - **Condition monitoring named the wrong source.** The public repository it named is a general spectrum
