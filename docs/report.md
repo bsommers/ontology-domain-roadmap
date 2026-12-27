@@ -60,7 +60,7 @@ the repository's own notes contradict. No conclusion rested on either. It change
   fixtures and benchmark results. Four domains now wait on records that only a run can produce: agent
   work, AI trust testing, authorship, and per-alarm records for condition monitoring.
 - **Wave 2 has an order:** agent tools and capabilities, then message routing, then compute and build
-  infrastructure. The first has real declarations and a policy engine. The second has strong rules and
+  infrastructure. The first has real declarations and a policy engine, and was built on 27 December 2026. The second has strong rules and
   generated vectors. The third has declarations and no job history.
 
 The fourth and last phase ran a script over the 164 repositories not yet read. It pulled 5,931 type,

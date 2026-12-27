@@ -150,6 +150,12 @@ Papers, passages, concepts, citations and reading state.
 
 ### 6. Agent tools and capabilities (`agent-capability`)
 
+**Built, 27 December 2026:** <https://bsommers.github.io/ontology-catalog/tier3/agent-capability>. The
+card below is the proposal as it stood before the build. What was built is narrower: services,
+capabilities, modes, risk classes, approval needs, cost models, policies and decisions on call requests.
+A capability is modelled as the specification of an operation. Skills, evidence grades and capability
+claims wait for public data, and the questions about platforms and grades are not answered yet.
+
 - **Sources:** `game-factory-gateway`, `agent-manager-fe`, `dfind`, `mcp-forge`, `swe-skills-2`,
   `iwq-dispatcher`. The data on evidence grades and skills is unpublished
 - **Terms:** tool, MCP server, entry point, platform, capability claim, evidence grade, verification

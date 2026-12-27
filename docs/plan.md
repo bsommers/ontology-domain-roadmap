@@ -46,7 +46,8 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
 - [ ] **0.9 Additions the survey suggests for modules already built.** Do each when a source with real
   records is imported, not before. `assessment`: the bound a bounded check reached, a counterexample
   trace, and the method used, for verification results. `control-assurance`: a mapping from a weakness
-  or an attack technique to a control, with its source.
+  or an attack technique to a control, with its source. `game-production` and `agent-capability`: a
+  bridge between their gateway terms (policy, service, capability), once one data set uses both.
 - [x] **0.8 Refresh the game modules from their source.** Done 27 December 2026. The snapshot now matches
   `game-factory` and `game-factory-lines`: 51 actions, 11 kinds, 13 relations, and the `gm` and `gf`
   vocabularies at 1.2.0. New terms cover story beats, gameplay loops and design tasks. The game modules
@@ -121,8 +122,15 @@ numbers stay the same so that references still work.
 - [ ] **2.1 `industrial-messaging`**. Second. Strong rules and generated test vectors, but nothing in
   the sources is industrial: build it as message routing and rename it then. A small OntoLogic
   companion fits: routes against deny patterns, and routes that loop.
-- [ ] **2.2 `agent-capability`**, sharing agent and tool terms with 1.1. First. It has 159 declared
-  capabilities and a policy engine in public sources, and policies that can clash.
+- [x] **2.2 `agent-capability`.** Done 27 December 2026 and published at
+  <https://bsommers.github.io/ontology-catalog/tier3/agent-capability>. It says what a service offers to a
+  caller, what each call is declared to risk, need and cost, and which calls a policy lets through. A
+  capability is the specification of an operation, not the operation itself. Its 34 rules follow the
+  policy code of `game-factory-gateway`, and that gateway's four service descriptors are imported: 159
+  capabilities, two of them proposed. *Left open:* no real decision is recorded, so every decision in the
+  catalog is invented. A cost is what a descriptor declares, not what was spent, so the budget rules are
+  a lower bound. Skills, scopes and graded claims wait for public data. The gateway terms of the game
+  modules are described next to these and not mapped. The OntoLogic companion is a separate change.
 - [ ] **2.3 `compute-infra`**. Third. Declarations and test fixtures only, and no job history. No
   OntoLogic companion.
 
