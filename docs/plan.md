@@ -130,7 +130,8 @@ numbers stay the same so that references still work.
   capabilities, two of them proposed. *Left open:* no real decision is recorded, so every decision in the
   catalog is invented. A cost is what a descriptor declares, not what was spent, so the budget rules are
   a lower bound. Skills, scopes and graded claims wait for public data. The gateway terms of the game
-  modules are described next to these and not mapped. The OntoLogic companion is a separate change.
+  modules are described next to these and not mapped. It has an OntoLogic companion with four
+  conflict pairs, each checked with Z3 and CVC5.
 - [ ] **2.3 `compute-infra`**. Third. Declarations and test fixtures only, and no job history. No
   OntoLogic companion.
 
