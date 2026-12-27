@@ -41,13 +41,16 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
   records is imported, not before. `assessment`: the bound a bounded check reached, a counterexample
   trace, and the method used, for verification results. `control-assurance`: a mapping from a weakness
   or an attack technique to a control, with its source.
-- [ ] **0.8 Refresh the game modules from their source.** Found by survey phase 2. `game-factory` has 51
-  actions, 11 kinds and 13 relations, and its `gm` and `gf` vocabularies are at 1.2.0; the catalog holds
-  50, 8, 8 and 1.0.0. `ocat convert-game` rejects one current template: its game name is not a
-  lowercase slug, and it uses one action the catalog lacks. Two definitions also differ from the
-  running code: an approval there is a pattern given when the gateway starts, not a person's grant, and a gateway
-  job is one capability call, not a span of stations. *Done when* the snapshot matches the source, the
-  converter accepts every game the factory ships, and both definitions say which of the two they follow.
+- [x] **0.8 Refresh the game modules from their source.** Done 27 December 2026. The snapshot now matches
+  `game-factory` and `game-factory-lines`: 51 actions, 11 kinds, 13 relations, and the `gm` and `gf`
+  vocabularies at 1.2.0. New terms cover story beats, gameplay loops and design tasks. The game modules
+  that gained terms are at version 0.2.0, and no published identifier changed. `ocat convert-game` now
+  follows the source's schema and converts both games the source ships. The approval and gateway job
+  definitions each say which source they follow and how the running gateway differs: an approval there
+  is a pattern given when the gateway starts, not a person's grant, and a job is one dispatched
+  capability call. *Left open:* no game in the source uses the new kinds yet, so the catalog's only
+  example of them is invented. Six property descriptions in the source's vocabulary packs are unfilled
+  templates and are copied as written.
 
 ## Wave 1
 
