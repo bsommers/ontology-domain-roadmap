@@ -11,7 +11,13 @@ Ontologies are built in `ontology-catalog`. This plan is updated here as domains
 - [x] **0.3 Tier 2 `assessment`.** Done 23 December 2026 and published at
   <https://bsommers.github.io/ontology-catalog/tier2/assessment>. A game build check and a scanner
   finding both use it. Severity, time and two more verdict values came later (see 0.7).
-- [ ] **0.4 Add the domain bar** below to `ocat check`, following `contract.py` in `BFO-4-tier`.
+- [x] **0.4 Add the domain bar** below to `ocat check`. Done 27 December 2026. `ocat check` holds every
+  module marked `"bar": true` to the bar, and `code-weakness`, `control-assurance` and `scholarly` are
+  marked. `ocat bar` prints where each tier 3 module stands on each item, and `ocat bar --deep` checks
+  that every broken example breaks the rule it names and only that one. Item 4's reasoner run stays
+  with `ocat reason`, and item 7 is a pattern check, so a person still reads the examples. The
+  catalog's `docs/bar.md` says what each item can and cannot check. *Left open:* the game modules and
+  two earlier modules are not held to the bar yet.
 - [ ] **0.5 One set of modules.** `mydevcli` ADR 0007 should use the catalog's modules rather than define
   its own. The record needs changing in that repository.
 - [x] **0.6 Survey in depth.** Done 26 December 2026. The first survey judged many repositories by their README and file list.
@@ -142,6 +148,9 @@ With an OntoLogic companion, also:
 9. It passes `--solve` with Z3 and CVC5, and a deliberately conflicting version fails.
 
 Start small: 10 to 20 classes, enough to answer the questions.
+
+Since 27 December 2026 the catalog checks this bar itself: mark a new module `"bar": true` in
+`catalog.json`, and add `"logic": true` if it has an OntoLogic companion.
 
 ## Improving OntoLogic
 

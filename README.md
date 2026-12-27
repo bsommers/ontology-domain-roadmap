@@ -20,8 +20,10 @@ This repository holds decisions and evidence. The ontologies themselves go in `o
   in most of the candidates and would otherwise be modelled again in each; the first domain, code
   weakness findings, with an importer for SARIF scan results; the second, control assurance, with the
   whole NIST SP 800-53 catalog imported and the first OntoLogic companion; and the third, scholarly
-  knowledge, with an importer for reading collections.
-- **Build next:** agent work orchestration, which first needs traces recorded from real runs.
+  knowledge, with an importer for reading collections. The catalog now checks the bar for a domain
+  itself, and its game modules match their source again.
+- **Build next:** agent tools and capabilities, which has 159 real capability descriptors in a public
+  gateway. Agent work orchestration waits on traces recorded from real runs.
 - **Language:** OWL, SHACL and SPARQL stay the source of truth. Add an OntoLogic file only to domains
   whose policies can contradict each other.
 
