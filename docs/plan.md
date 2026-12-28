@@ -119,9 +119,17 @@ different ways; a shared Tier 2 term may be worth adding.
 **Build order: 2.2, 2.1, 2.3.** Set 26 December 2026 after the third phase of the deep survey. The
 numbers stay the same so that references still work.
 
-- [ ] **2.1 `industrial-messaging`**. Second. Strong rules and generated test vectors, but almost
-  nothing in the sources is industrial: build it as message routing and rename it then. A small OntoLogic
-  companion fits: routes against deny patterns, and routes that loop.
+- [x] **2.1 `message-routing`**, planned as `industrial-messaging`. Done 28 December 2026 and published at
+  <https://bsommers.github.io/ontology-catalog/tier3/message-routing>. It says how a message bridge
+  decides where a message goes: the brokers it connects, the routes that match a topic, the rules that
+  screen a message first, and what happens to a message that no route matches. Its 28 rules follow the
+  code of `PostOffice`, and three of that project's conformance vector files are imported: 11 routes, 27
+  messages and 13 screenings. *Left open:* the project's own code generated that data from inputs
+  written by hand, so it is not recorded traffic and cannot show the code wrong. Two of the 24 recorded
+  matches are inferred from the topics that were published. A configuration has one unroutable action,
+  where the code keeps one for each source broker. The test for a route under a deny pattern can miss a
+  cover. A server's publish and subscribe allowlist, dead letters, circuit state and schemas wait. The
+  OntoLogic companion is still to be written: routes against deny patterns, and routes that loop.
 - [x] **2.2 `agent-capability`.** Done 27 December 2026 and published at
   <https://bsommers.github.io/ontology-catalog/tier3/agent-capability>. It says what a service offers to a
   caller, what each call is declared to risk, need and cost, and which calls a policy lets through. A
@@ -133,7 +141,10 @@ numbers stay the same so that references still work.
   modules are described next to these and not mapped. It has an OntoLogic companion with four
   conflict pairs, each checked with Z3 and CVC5.
 - [ ] **2.3 `compute-infra`**. Third. Declarations and test fixtures only, and no job history. No
-  OntoLogic companion.
+  OntoLogic companion. Designed 28 December 2026: build it as `build-infrastructure`, because the sources
+  cover declared stacks, build hosts and targets, a job queue and guest listings, and no cluster or cloud
+  inventory. Real data exists for the declared stacks only. Hosts, jobs, build slots and guest listings get
+  invented examples.
 
 ## Wave 3
 

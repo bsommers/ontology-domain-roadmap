@@ -128,6 +128,13 @@ Papers, passages, concepts, citations and reading state.
 
 ### 5. Industrial messaging (`industrial-messaging`)
 
+**Built, 28 December 2026:** <https://bsommers.github.io/ontology-catalog/tier3/message-routing>. The
+card below is the proposal as it stood before the build. What was built is narrower and is named
+`message-routing`, because almost nothing in the sources is industrial: brokers, topic filters, routes, routing
+configurations, ingress rules, the screening of a message, and records of what a router did with it.
+Only `PostOffice` is used. Schemas, dead-letter queues, circuit state and the publish and subscribe
+allowlist wait, so the question "may this server publish or subscribe here?" is not answered yet.
+
 - **Sources:** `PostOffice`, `mcp-mqtt`, `bil` (QoS 2 model)
 - **Terms:** broker, topic, topic filter, route, input and output schema, verdict, dead-letter queue,
   circuit state, deny pattern, unroutable policy, quarantine. Publish and subscribe allowlist in
@@ -203,6 +210,14 @@ claims wait for public data, and the questions about platforms and grades are no
   target?" cannot be answered. No source records a build target or what a host is able to build. One
   more source is unpublished. `build-tooling`, `lin-devvm`, `win-devvm` and `nonont1010/devenv` were not
   part of this check
+- **Checked again before the build, 28 December 2026:** the nine stack declarations of `iacforge` hold
+  32 resources, and none states a dependency. Their dependencies come from the properties that name
+  another resource, which the tool turns into dependencies and checks for cycles a second time.
+  `nonont1010/devenv` commits a lab profile with 4 host profiles and 14 build targets. It says which
+  host profiles a target prefers. It names no host, and a preference does not say what a host is able to
+  build. So the question about hosts and recipes can only be answered for the job queue of `buildwatch`:
+  a host that has a path for the repository and accepts jobs. The job states, job classes and guest
+  states are closed sets in the code of `buildwatch`. The module will be named `build-infrastructure`
 - **OntoLogic:** no
 - **Risk:** real data contains host names and addresses. Publish invented examples only. Coordinate with
   the modules planned in `mydevcli` ADR 0007

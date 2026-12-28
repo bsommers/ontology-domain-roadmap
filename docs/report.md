@@ -62,7 +62,7 @@ the repository's own notes contradict. No conclusion rested on either. It change
   work, AI trust testing, authorship, and per-alarm records for condition monitoring.
 - **Wave 2 has an order:** agent tools and capabilities, then message routing, then compute and build
   infrastructure. The first has real declarations and a policy engine, and was built on 27 December 2026. The second has strong rules and
-  generated vectors. The third has declarations and no job history.
+  generated vectors, and was built on 28 December 2026 as `message-routing`. The third has declarations and no job history.
 
 The fourth and last phase ran a script over the 164 repositories not yet read. It pulled 5,931 type,
 table and enum names, and marked 6 repositories to read, 12 as maybe and 150 as holding nothing new.

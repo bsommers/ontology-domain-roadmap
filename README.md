@@ -20,13 +20,14 @@ This repository holds decisions and evidence. The ontologies themselves go in `o
   in most of the candidates and would otherwise be modelled again in each; the first domain, code
   weakness findings, with an importer for SARIF scan results; the second, control assurance, with the
   whole NIST SP 800-53 catalog imported and the first OntoLogic companion; the third, scholarly
-  knowledge, with an importer for reading collections; and the fourth, agent tools and capabilities,
+  knowledge, with an importer for reading collections; the fourth, agent tools and capabilities,
   with the 159 capability descriptors of a public gateway imported and rules that follow its policy
-  code. The catalog now checks the bar for a domain itself, and its game modules match their source
-  again. Two modules from outside this plan are in the catalog as well: digital production (tier 2) and
-  music production (tier 3).
-- **Build next:** message routing, which has strong rules and generated test vectors. Agent work
-  orchestration waits on traces recorded from real runs.
+  code; and the fifth, message routing, with the conformance vectors of a public message bridge
+  imported and rules that follow its code. The catalog now checks the bar for a domain itself, and its
+  game modules match their source again. Two modules from outside this plan are in the catalog as well:
+  digital production (tier 2) and music production (tier 3).
+- **Build next:** compute and build infrastructure, which has declarations and test fixtures but no
+  job history. Agent work orchestration waits on traces recorded from real runs.
 - **Language:** OWL, SHACL and SPARQL stay the source of truth. Add an OntoLogic file only to domains
   whose policies can contradict each other.
 
